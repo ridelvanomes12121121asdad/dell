@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e1c24">
+<title>Pós-vendas · Preparação dos veículos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e8eef0;--card:#fff;--soft:#f1f5f6;--ink:#0e1c24;--mut:#62767f;--line:#d6e0e4;--ac:#0a6c74;
+--ini:#2f6bff;--prep:#ff6a1a;--ok:#1f9d63;--aber:#7b8a92;--late:#d6403a;
+--f1:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;--f2:"Barlow Condensed","Arial Narrow",sans-serif;
+--sh:0 1px 2px rgba(14,28,36,.06),0 8px 24px rgba(14,28,36,.07)}
+@media(prefers-color-scheme:dark){:root{--bg:#081015;--card:#101d25;--soft:#16262f;--ink:#e6f0f3;--mut:#8aa0aa;--line:#1f333e;--ac:#35c2cc;--sh:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35)}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 var(--f1)}
+button{font:inherit;color:inherit}
+.shell{display:grid;grid-template-columns:340px 1fr;min-height:100vh}
+aside{background:#0e1c24;color:#e6f0f3;padding:calc(24px + env(safe-area-inset-top,0px)) 22px 24px;position:sticky;top:0;height:100vh;overflow:auto;display:flex;flex-direction:column;gap:18px}
+.brand{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;position:relative;padding-top:2px}
+.logo{width:54px;height:54px;border-radius:16px;background:linear-gradient(145deg,#35c2cc,#0a6c74);display:grid;place-items:center;box-shadow:0 6px 18px rgba(53,194,204,.25)}
+.logo svg{width:30px;height:30px}
+.brand h1{font:800 26px/1.05 var(--f1);margin:0;letter-spacing:-.01em}
+.brand h1 span{color:#35c2cc}
+.hoje{width:100%;background:#142a36;border-radius:14px;padding:10px 14px;display:flex;flex-direction:column;gap:2px}
+.hoje b{font:700 12px var(--f1);letter-spacing:.14em;text-transform:uppercase;color:#8fa6b0}
+.hoje strong{font:800 22px/1.1 var(--f1);color:#fff}
+.brand small{color:#8fa6b0;font-size:13px}
+.ref{position:absolute;top:0;right:0;width:38px;height:38px;border-radius:12px;border:1px solid #284352;background:#142a36;color:#e6f0f3;cursor:pointer;display:grid;place-items:center}
+.dt{color:var(--ink);font-weight:700}
+.ref svg{width:18px;height:18px}.ref.gira svg{animation:g .8s linear infinite}@keyframes g{to{transform:rotate(360deg)}}
+.busca{position:relative}
+.busca input{width:100%;padding:15px 44px 15px 16px;border-radius:14px;border:2px solid #284352;background:#142a36;color:#fff;font:700 22px var(--f1);letter-spacing:.14em;text-transform:uppercase}
+.busca input::placeholder{font-size:15px;font-weight:500;letter-spacing:0;text-transform:none;color:#7f97a2}
+.busca input:focus{outline:none;border-color:#35c2cc}
+.busca button{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:32px;height:32px;border:0;border-radius:9px;background:#284352;color:#fff;cursor:pointer}
+.busca button[hidden]{display:none}
+.tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;background:#142a36;padding:5px;border-radius:14px}
+.tabs button{border:0;background:transparent;color:#8fa6b0;padding:10px 4px;border-radius:10px;font-weight:700;font-size:14px;cursor:pointer;display:flex;gap:5px;justify-content:center;align-items:center}
+.tabs button b{font-size:12px;background:#284352;color:#cfe0e7;padding:1px 8px;border-radius:99px}
+.tabs button.on{background:#35c2cc;color:#04242a}.tabs button.on b{background:#04242a;color:#35c2cc}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:#142a36;border-radius:14px;padding:12px 14px;border-left:5px solid var(--c)}
+.stat b{display:block;font:800 30px/1 var(--f1);font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:#8fa6b0}
+.nota{font-size:13px;color:#7f97a2;margin:auto 0 0}
+main{padding:28px clamp(16px,3vw,40px) 60px;min-width:0}
+.cab{display:flex;align-items:end;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+.cab h2{font:800 clamp(26px,3.4vw,38px)/1 var(--f1);margin:0;letter-spacing:-.02em}
+.cab p{margin:6px 0 0;color:var(--ac);font-weight:700;font-size:17px;text-transform:capitalize}
+.ctrl{display:flex;gap:10px;flex-wrap:wrap;margin-left:auto}
+.seg{display:flex;gap:6px;background:var(--card);padding:5px;border-radius:99px;box-shadow:var(--sh)}
+.seg:empty{display:none}
+.seg button{border:0;background:transparent;color:var(--mut);padding:9px 14px;border-radius:99px;font-weight:700;cursor:pointer;display:flex;gap:7px;align-items:center;justify-content:center;white-space:nowrap}
+.seg button b{font-size:12px;background:var(--soft);padding:1px 8px;border-radius:99px}
+.seg button.on{background:var(--ink);color:var(--bg)}.seg button.on b{background:rgba(255,255,255,.2);color:inherit}
+h3{font:800 20px var(--f1);margin:30px 0 12px;display:flex;align-items:center;gap:10px}
+h3 small{font:600 14px var(--f1);color:var(--mut)}
+h3 i{width:12px;height:12px;border-radius:4px;background:var(--c)}
+.plate{display:inline-grid;border:2px solid #1b2b36;border-radius:7px;background:#fff;overflow:hidden;text-align:center;flex:none}
+.plate i{background:#1646b8;color:#fff;font:700 8px/1 var(--f2);letter-spacing:.25em;padding:3px 0;font-style:normal}
+.plate b{font:700 24px/1 var(--f2);letter-spacing:.09em;color:#111;padding:4px 11px 3px}
+.plate.lg b{font-size:38px;padding:5px 16px 4px}.plate.lg i{font-size:9px}
+.pill{display:inline-block;padding:3px 12px;border-radius:99px;background:var(--c);color:#fff;font-size:13px;font-weight:700;white-space:nowrap}
+.iniciado{--c:var(--ini)}.preparacao{--c:var(--prep)}.concluido{--c:var(--ok)}.aberto{--c:var(--aber)}
+.boxes{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.box{background:var(--card);border-radius:20px;box-shadow:var(--sh);padding:18px;position:relative;overflow:hidden}
+.box::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:var(--c)}
+.box.late{--c:var(--late)}
+.box-t{display:flex;align-items:center;gap:10px;margin-top:6px;flex-wrap:wrap}.box-t .pill{margin-left:auto}
+.box h4{margin:12px 0 2px;font:700 18px var(--f1)}.box p{margin:0;color:var(--mut);font-size:14px}
+.cron{margin-top:14px;background:var(--soft);border-radius:14px;padding:12px 14px}
+.cron small{color:var(--mut);font-size:13px}
+.tv{font:800 44px/1.05 var(--f1);font-variant-numeric:tabular-nums;margin:2px 0 8px}.box.late .tv{color:var(--late)}
+.bar{height:9px;border-radius:99px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--c);border-radius:99px;transition:width .9s linear}
+.row{background:var(--card);border-radius:16px;box-shadow:var(--sh);margin-bottom:10px;overflow:hidden;border-left:7px solid var(--c)}
+.row-h{width:100%;border:0;background:transparent;text-align:left;padding:12px 14px;display:flex;align-items:center;gap:14px;cursor:pointer;flex-wrap:wrap}
+.row-m{flex:1;min-width:150px}.row-m b{display:block;font-size:17px}.row-m small{color:var(--mut);font-size:13px}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--soft);color:var(--ink)}
+.tag.av{background:#ffe3df;color:#a52a22}.tag.ch{background:#e2e8ff;color:#2b3fa8}
+@media(prefers-color-scheme:dark){.tag.av{background:#4a1f1c;color:#ff9d94}.tag.ch{background:#1f2a55;color:#a9b8ff}}
+.tag.rt{background:#fff1d6;color:#8a5200}
+@media(prefers-color-scheme:dark){.tag.rt{background:#4a3410;color:#ffcf85}}
+.hst{margin-top:16px;background:var(--soft);border-radius:14px;padding:12px 14px}
+.hst h5{margin:0 0 8px;font:800 16px var(--f1)}
+.hst div{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:6px 0;border-top:1px solid var(--line);font-size:14px}
+.hst div:first-of-type{border-top:0}
+.chev{width:9px;height:9px;border-right:3px solid var(--mut);border-bottom:3px solid var(--mut);transform:rotate(45deg);transition:transform .2s;margin:0 4px 4px}
+.row.open .chev{transform:rotate(-135deg);margin-bottom:-4px}
+.tag.co{background:#e1f4f5;color:#0a6c74}
+@media(prefers-color-scheme:dark){.tag.co{background:#12383c;color:#7fe0e8}}
+.sino{position:absolute;top:0;left:0;width:38px;height:38px;border-radius:12px;border:1px solid #284352;background:#142a36;color:#e6f0f3;cursor:pointer;display:grid;place-items:center}
+.sino svg{width:18px;height:18px}
+.sino.on{background:#35c2cc;border-color:#35c2cc;color:#04242a}
+.avisos{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:120;display:flex;flex-direction:column;gap:8px;width:min(92vw,520px);pointer-events:none}
+.aviso{pointer-events:auto;background:var(--ok);color:#fff;font-weight:700;font-size:16px;padding:14px 16px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.35);cursor:pointer;animation:entra .25s ease-out}
+@keyframes entra{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
+.claim{background:var(--card);border-radius:16px;box-shadow:var(--sh);margin-bottom:10px;padding:12px 14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;border-left:7px solid var(--c)}
+.claim .row-m{flex:1;min-width:150px}
+.btn-claim{border:0;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:800;font-size:16px;padding:12px 20px;cursor:pointer;min-height:46px;touch-action:manipulation}
+.btn-claim:active{transform:scale(.96)}
+.btn-claim.solto{background:transparent;color:var(--late);border:2px solid var(--late);font-size:14px;padding:8px 12px;min-height:38px}
+.acao-meu{padding:0 14px 12px;display:flex;justify-content:flex-end}
+.box .acao-meu{padding:12px 0 0}
+.aviso.erro{background:var(--late)}
+.cons-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.cons-chips button{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:10px 16px;font-weight:700;font-size:16px;cursor:pointer;display:flex;gap:8px;align-items:center}
+.cons-chips button b{font-size:12px;background:var(--soft);padding:1px 8px;border-radius:99px}
+.cons-chips button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cons-chips button.on b{background:rgba(255,255,255,.2);color:inherit}
+.resumo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.resumo div{background:var(--card);border-radius:16px;box-shadow:var(--sh);padding:14px 18px;border-left:7px solid var(--c)}
+.resumo b{display:block;font:800 40px/1 var(--f1);font-variant-numeric:tabular-nums}
+.resumo span{color:var(--mut);font-weight:600}
+.det{border-top:1px solid var(--line);padding:14px 16px 18px}
+.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px 18px}
+.grade small{display:block;color:var(--mut);font-size:13px}.grade b{font-size:16px}
+.avb{margin-top:16px;background:var(--soft);border-radius:14px;padding:12px 14px}
+.avb h5{margin:0 0 6px;font:800 16px var(--f1)}.avb p{margin:0 0 8px;white-space:pre-wrap;word-break:break-word}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin-top:8px}
+.gal button{position:relative;padding:0;border:0;border-radius:12px;overflow:hidden;aspect-ratio:1;background:var(--line);cursor:zoom-in}
+.gal img{width:100%;height:100%;object-fit:cover;display:block}
+.gal span{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(0,0,0,.75));color:#fff;font-size:11px;font-weight:600;padding:14px 6px 5px;text-align:left}
+.lav{display:inline-block;color:#fff;font-weight:800;padding:2px 12px;border-radius:99px;font-size:14px;letter-spacing:.01em}
+.who{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.who span:last-child{color:var(--mut);font-size:14px}
+.hero{display:block;width:100%;padding:0;border:0;border-radius:14px;overflow:hidden;aspect-ratio:16/9;background:var(--line);position:relative;margin:6px 0 12px;cursor:zoom-in;color:var(--mut);font-size:14px}
+.hero.ld{display:grid;place-items:center;cursor:default}
+.hero img{width:100%;height:100%;object-fit:cover;display:block}
+.hero span{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.7);color:#fff;font-weight:700;font-size:13px;padding:3px 10px;border-radius:99px}
+.msg{background:var(--card);border:2px dashed var(--line);border-radius:16px;padding:22px;color:var(--mut)}.msg.err{border-color:var(--late);color:var(--late)}
+.avs{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px}
+.avc{background:var(--card);border-radius:18px;box-shadow:var(--sh);padding:16px}
+.avc-t{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.avc-t .pill{margin-left:auto}
+.avc>p{margin:10px 0 0;color:var(--mut);font-size:14px}
+.luz{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;gap:12px}
+.luz[hidden]{display:none}.luz img{max-width:100%;max-height:78vh;border-radius:12px}
+.luz p{color:#fff;margin:0;font-weight:600}
+.luz button{position:absolute;border:0;border-radius:12px;background:rgba(255,255,255,.18);color:#fff;font-size:24px;width:48px;height:48px;cursor:pointer}
+#lx{top:calc(14px + env(safe-area-inset-top,0px));right:14px}#lp{left:12px;top:50%}#ln{right:12px;top:50%}
+@media(max-width:900px){
+  .shell{grid-template-columns:1fr}
+  aside{position:static;height:auto;padding-bottom:20px}
+  .stats{grid-template-columns:repeat(4,1fr)}
+  .nota{display:none}
+  .cab{display:block}
+  .ctrl{margin:14px 0 0;flex-direction:column;gap:8px}
+  .seg{width:100%}
+  .seg button{flex:1;padding:10px 8px;font-size:15px}
+}
+@media(max-width:560px){
+  .stats{grid-template-columns:1fr 1fr}
+  .stat b{font-size:26px}
+  .boxes,.avs{grid-template-columns:1fr}
+  .plate b{font-size:21px}
+  .tv{font-size:38px}
+  .row-h{gap:10px}
+  main{padding:20px 14px 60px}
+}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside>
+  <div class="brand">
+    <button class="sino" id="sino" aria-label="Avisar quando um carro ficar pronto" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></button>
+    <button class="ref" id="ref" aria-label="Atualizar dados"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></button>
+    <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#04242a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16V12l1.6-4.2A2 2 0 0 1 8.5 6.5h7a2 2 0 0 1 1.9 1.3L19 12v4"/><path d="M3.5 12h17"/><path d="M5 16v2.5M19 16v2.5"/><circle cx="7.5" cy="14.5" r=".6" fill="#04242a"/><circle cx="16.5" cy="14.5" r=".6" fill="#04242a"/></svg></div>
+    <h1>Pós-vendas<br><span>Preparação</span></h1>
+    <div class="hoje"><b id="dSem"></b><strong id="dDia"></strong></div>
+    <small id="atu">Carregando…</small>
+  </div>
+  <div class="busca"><input id="busca" maxlength="7" placeholder="Buscar placa" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text" enterkeyhint="search"><button id="lim" hidden aria-label="Limpar">✕</button></div>
+  <div class="tabs" id="abas"></div>
+  <div class="stats" id="stats"></div>
+</aside>
+<main>
+  <div class="cab"><div><h2 id="tit">Carros de hoje</h2><p id="sub"></p></div><div class="ctrl"><div class="seg" id="seg"></div><div class="seg" id="seg2"></div></div></div>
+  <div id="conteudo"></div>
+</main>
+</div>
+<div class="avisos" id="avisos" aria-live="polite"></div>
+<div class="luz" id="luz" hidden><button id="lx" aria-label="Fechar">✕</button><button id="lp" aria-label="Anterior">‹</button><img id="li" alt="Foto da avaria"><p id="lc"></p><button id="ln" aria-label="Próxima">›</button></div>
+
+<script>
+// Somente leitura. Mostra os carros de OFICINA (tipo "of").
+// Por padrão carrega só os de HOJE. O mês inteiro só é carregado ao tocar em "Todo o mês" ou ao pesquisar uma placa.
+const DB="https://controle-de-lavagens-78b2e-default-rtdb.firebaseio.com";
+const AV_DB="https://bloqueio-de-cassinos-default-rtdb.asia-southeast1.firebasedatabase.app"; // fotos de avaria do Controle da Lavagem
+const EQUIPE={Felipe:"#0f766e",Marcos:"#be185d",Jonathan:"#4338ca",Danilo:"#c2410c","Equipe da BR":"#a16207"};
+// Consultores (os nomes precisam ser IGUAIS aos do bloco "Consultor" do Controle da Lavagem)
+const CONSULTORES=["Saulo","Creudi","Lucas"];
+const TIPOS={novo:"Carro novo",of:"Oficina",teste:"Test drive",show:"Showroom",outros:"Outros"};
+const CORES_TIPO={novo:"#1b7f4b",of:"#b3382c",teste:"#b86e00",show:"#1f5fbf",outros:"#6b7280"};
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const FUSO="America/Fortaleza", MEDIA_MIN=90, MIN_INICIADO=2;
+const FH=new Intl.DateTimeFormat("pt-BR",{hour:"2-digit",minute:"2-digit",timeZone:FUSO});
+const FD=new Intl.DateTimeFormat("en-CA",{timeZone:FUSO,year:"numeric",month:"2-digit",day:"2-digit"});
+const ROT={iniciado:"Iniciado",preparacao:"Em preparação",concluido:"Concluído"};
+let carros=[],carrosMes=null,todosMes=null,hojeTodos=[],carregandoMes=false,carregando=true,avKeys=[],busca="",filtro="",aba="carros",atu=null,erro="",galeria=[],gi=0,escopo="hoje",avOk=false;
+const abertos=new Set(),cache={};
+let meu=LS.get("pv:consultor",""),avisos=LS.get("pv:avisos","")==="1";
+if(meu==="__sem")meu="";
+const vistos={};let primeiraCarga=true;
+const $=s=>document.querySelector(s);
+const esc=t=>String(t==null?"":t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad=n=>String(n).padStart(2,"0");
+const diaDe=ms=>{const p=Object.fromEntries(FD.formatToParts(new Date(ms)).map(x=>[x.type,x.value]));return p.year+"-"+p.month+"-"+p.day};
+const hoje=()=>diaDe(Date.now());
+const tsMs=t=>{const n=Number(t);return Number.isFinite(n)&&n>0?(n<1e12?n*1000:n):0};
+const hora=t=>{const m=tsMs(t);return m?FH.format(new Date(m)):"—"};
+const dcurto=d=>d.split("-").reverse().slice(0,2).join("/");
+const nP=t=>String(t||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
+const hms=ms=>{const t=Math.max(0,Math.floor(ms/1000));return pad(Math.floor(t/3600))+":"+pad(Math.floor(t%3600/60))+":"+pad(t%60)};
+const dur=ms=>{const m=Math.max(0,Math.round(ms/60000)),h=Math.floor(m/60);return h?h+"h "+pad(m%60)+"min":m+" min"};
+const plate=(p,g)=>`<span class="plate${g?" lg":""}"><i>BRASIL</i><b>${esc(p)}</b></span>`;
+const modelo=r=>esc([r.carro,r.cor].filter(Boolean).join(" · ")||"—");
+const chip=r=>`<span class="lav" style="background:${EQUIPE[r.nome]||"#5b6b73"}">${esc(r.nome||"—")}</span>`;
+
+// ---------- Histórico da placa: lavagens/preparações já registradas ----------
+function passagens(r){
+  const p=nP(r.placa),fonte=todosMes||hojeTodos;
+  return fonte.filter(x=>x.id!==r.id&&nP(x.placa)===p).sort((a,b)=>tsMs(a.ts)-tsMs(b.ts));
+}
+function rtTag(r){
+  const o=passagens(r);if(!o.length)return"";
+  const ord=o.filter(x=>tsMs(x.ts)<tsMs(r.ts)).length+1;
+  return`<span class="tag rt">↺ ${ord}ª lavagem de ${o.length+1}</span>`;
+}
+const coTag=r=>r.consultor?`<span class="tag co">👤 ${esc(r.consultor)}</span>`:"";
+function histHtml(r){
+  const o=passagens(r);if(!o.length)return"";
+  const linha=x=>`<div><span class="dt">${dcurto(x.dia)} · ${hora(x.ts)}</span>${chip(x)}<span class="tag" style="background:${CORES_TIPO[x.tipo]||"#6b7280"};color:#fff">${esc(TIPOS[x.tipo]||x.tipo||"—")}</span>${x.observacao?`<span>${esc(x.observacao)}</span>`:""}</div>`;
+  return`<div class="hst"><h5>↺ Histórico de lavagem · esta placa foi lavada ${o.length} ${o.length===1?"outra vez":"outras vezes"} neste mês</h5>${o.map(linha).join("")}</div>`;
+}
+const doConsultor=(r,n)=>n==="__sem"?!r.consultor:r.consultor===n;
+
+async function ler(base,cam,q){
+  let r;try{r=await fetch(base+"/"+cam+".json"+(q||""),{cache:"no-store"})}catch(e){throw new Error("Sem conexão com o banco de dados.")}
+  if(r.status===401||r.status===403)throw new Error("O banco recusou a leitura.");
+  if(!r.ok)throw new Error("Erro do banco ("+r.status+").");
+  return(await r.json())||{};
+}
+async function doMes(mes){
+  try{return await ler(DB,"lavagens",'?orderBy=%22%24key%22&startAt=%22'+mes+'-01%22&endAt=%22'+mes+'-31%22')}
+  catch(e){const t=await ler(DB,"lavagens"),o={};Object.keys(t).forEach(d=>{if(d.startsWith(mes))o[d]=t[d]});return o}
+}
+async function doDia(){const d=hoje();return{[d]:await ler(DB,"lavagens/"+d)}}
+function extrair(d,mes){
+  const l=[];
+  Object.entries(d).forEach(([dia,regs])=>{if(!dia.startsWith(mes))return;Object.entries(regs||{}).forEach(([id,r])=>{if(r&&r.tipo==="of")l.push({id,dia,...r})})});
+  l.sort((a,b)=>tsMs(b.ts)-tsMs(a.ts));
+  return l;
+}
+
+function extrairTodos(d,mes){
+  const l=[];
+  Object.entries(d).forEach(([dia,regs])=>{if(!dia.startsWith(mes))return;Object.entries(regs||{}).forEach(([id,r])=>{if(r&&r.placa)l.push({id,dia,...r})})});
+  return l;
+}
+
+// Status do carro:
+//  - concluído: tem horário de conclusão
+//  - sem conclusão: carro de um dia anterior que ninguém concluiu
+//  - iniciado: salvo há menos de 2 minutos
+//  - em preparação: depois de 2 minutos, até concluir
+function status(r){
+  if(r.concluidoTs)return"concluido";
+  if(r.dia<hoje())return"concluido"; // carro de dia anterior = já finalizado
+  return Date.now()-tsMs(r.ts)<MIN_INICIADO*60000?"iniciado":"preparacao";
+}
+
+async function carregar(){
+  const mes=hoje().slice(0,7);$("#ref").classList.add("gira");
+  carregando=true;
+  try{
+    const d=escopo==="mes"?await doMes(mes):await doDia();
+    carros=extrair(d,mes);erro="";atu=new Date();
+    const todos=extrairTodos(d,mes);
+    if(escopo==="mes"){carrosMes=carros;todosMes=todos}else hojeTodos=todos;
+  }catch(e){erro=e.message}
+  carregando=false;
+  // lista (só os nomes) dos registros de avaria gravados no banco das fotos
+  if(!avOk){try{avKeys=Object.keys(await ler(AV_DB,"avarias","?shallow=true"));avOk=true}catch(e){}}
+  $("#ref").classList.remove("gira");render();
+  if(!erro)detectar();
+  if(!carrosMes||(escopo!=="mes"&&Date.now()-tMes>300000))carregarMes(true);
+}
+// Pesquisa de placa: carrega o mês inteiro uma única vez
+let tMes=0;
+async function carregarMes(forca){
+  if(carregandoMes||(carrosMes&&!forca))return;
+  carregandoMes=true;render();
+  const mes=hoje().slice(0,7);
+  try{const d=await doMes(mes);carrosMes=extrair(d,mes);todosMes=extrairTodos(d,mes);tMes=Date.now()}catch(e){if(nP(busca))erro=e.message}
+  carregandoMes=false;render();
+}
+
+// ---------- Avarias: registro da oficina (oficinafotos) + fotos do Controle da Lavagem (avarias) ----------
+function avIds(r){
+  const pre="avaria_"+nP(r.placa)+"_",ids=avKeys.filter(k=>k.startsWith(pre));
+  if(r.avariaId&&!ids.includes(r.avariaId))ids.unshift(r.avariaId);
+  return ids;
+}
+const nAv=r=>{const c=cache[r.id];return c&&c.estado==="ok"?c.fotos.length:(r.nFotos||0)};
+const temAv=r=>!!(r.avObs||r.nFotos||r.comAvaria||avIds(r).length);
+function mesmoDia(d,r){
+  if(d.dia)return d.dia===r.dia;
+  const t=tsMs(d.timestamp);return t?diaDe(t)===r.dia:true;
+}
+const srcOk=s=>/^(data:|https?:)/.test(s)?s:"data:image/jpeg;base64,"+s;
+async function fotos(r){
+  if(cache[r.id])return;
+  cache[r.id]={estado:"carregando",fotos:[],box:[],chave:[]};
+  const out=[],box=[],chave=[];let falhou=false;
+  if(r.nFotos||r.nBox||r.nChave){try{
+    const d=await ler(DB,"oficinafotos/"+r.id);
+    Object.values(d).filter(f=>f&&f.src).sort((a,b)=>(a.ts||0)-(b.ts||0)).forEach(f=>{const o={src:srcOk(f.src),rot:f.tipo==="box"?"Carro no box":f.tipo==="chave"?"Foto da chave":"Registro da oficina"};(f.tipo==="box"?box:f.tipo==="chave"?chave:out).push(o)});
+  }catch(e){falhou=true}}
+  for(const id of avIds(r)){try{
+    const d=await ler(AV_DB,"avarias/"+id);
+    if(!d.fotos||(id!==r.avariaId&&!mesmoDia(d,r)))continue;
+    const arr=Array.isArray(d.fotos)?d.fotos:Object.values(d.fotos);
+    const rot=/sa[ií]da/i.test(d.tipo||"")?"Depois da lavagem":"Antes da lavagem";
+    arr.forEach(f=>{const s=typeof f==="string"?f:f&&f.src;if(s)out.push({src:srcOk(s),rot,obs:d.observacao||""})});
+  }catch(e){falhou=true}}
+  cache[r.id]={estado:(out.length||box.length||chave.length||!falhou)?"ok":"erro",fotos:out,box,chave};
+  render();
+}
+function galHtml(r){
+  const c=cache[r.id];
+  if(!c||c.estado==="carregando")return`<p class="nota" style="color:var(--mut)">Carregando fotos…</p>`;
+  if(c.estado==="erro")return`<p style="color:var(--late)">Não foi possível carregar as fotos (o banco pode ter recusado a leitura).</p>`;
+  if(!c.fotos.length)return temAv(r)?`<p style="color:var(--mut)">Nenhuma foto encontrada para este carro.</p>`:"";
+  return`<div class="gal">${c.fotos.map((f,i)=>`<button data-foto="${esc(r.id)}:fotos:${i}"><img src="${f.src}" alt="Avaria ${i+1}" loading="lazy"><span>${esc(f.rot)}</span></button>`).join("")}</div>`;
+}
+
+function fx(r,cat,tit){
+  const n=cat==="box"?r.nBox:r.nChave;if(!n)return"";
+  const c=cache[r.id];
+  if(!c||c.estado==="carregando")return`<div class="avb"><h5>${tit}</h5><p style="color:var(--mut);margin:0">Carregando…</p></div>`;
+  const l=c[cat]||[];if(!l.length)return"";
+  return`<div class="avb"><h5>${tit}</h5><div class="gal">${l.map((f,i)=>`<button data-foto="${esc(r.id)}:${cat}:${i}"><img src="${f.src}" alt="${tit}" loading="lazy"></button>`).join("")}</div></div>`;
+}
+function heroHtml(r){
+  const c=cache[r.id],h=c&&c.box&&c.box[0];
+  if(h)return`<button class="hero" data-foto="${esc(r.id)}:box:0"><img src="${h.src}" alt="Carro no box"><span>Carro no box</span></button>`;
+  return r.nBox?`<div class="hero ld">Carregando foto do box…</div>`:"";
+}
+// ---------- Telas ----------
+function boxHtml(r,acao){
+  const st=status(r);
+  const tg=[coTag(r),r.chave?`<span class="tag ch">🔑 Chave: ${esc(r.chave)}</span>`:"",rtTag(r)].join("");
+  return`<article class="box ${st}" data-ini="${tsMs(r.ts)}" data-id="${esc(r.id)}">
+    ${heroHtml(r)}
+    <div class="box-t">${plate(r.placa,1)}<span class="pill">${ROT[st]}</span></div>
+    <h4>${modelo(r)}</h4><p class="who">${chip(r)}<span>início às ${hora(r.ts)}</span></p>${tg?`<p class="tags" style="margin-top:8px">${tg}</p>`:""}
+    <div class="cron"><small class="tl">Tempo restante · média de 1h30</small><div class="tv">--:--:--</div><div class="bar"><i></i></div><small class="dc"></small></div>${acao||""}
+  </article>`;
+}
+function detHtml(r){
+  const st=status(r),ini=tsMs(r.ts),fim=tsMs(r.concluidoTs);
+  const d=fim?dur(fim-ini):(r.dia<hoje()?"—":dur(Date.now()-ini)+" (em andamento)");
+  return`<div class="det"><div class="grade">
+    <div><small>Preparado por</small>${chip(r)}</div>
+    <div><small>Início</small><b>${dcurto(r.dia)} · ${hora(r.ts)}</b></div>
+    <div><small>Conclusão</small><b>${fim?dcurto(diaDe(fim))+" · "+hora(fim):"—"}</b></div>
+    <div><small>Tempo de preparação</small><b>${d}</b></div>
+    <div><small>Onde está a chave</small><b>${r.chave?"🔑 "+esc(r.chave):"—"}</b></div>
+    <div><small>Consultor</small><b>${r.consultor?"👤 "+esc(r.consultor):"—"}</b></div>
+    <div><small>Modelo · cor</small><b>${modelo(r)}</b></div></div>
+    ${r.observacao?`<div class="avb"><h5>Observação do registro</h5><p>${esc(r.observacao)}</p></div>`:""}
+    ${fx(r,"box","Carro no box")}${fx(r,"chave","Foto da chave")}
+    ${histHtml(r)}
+    <div class="avb"><h5>Avarias</h5>${temAv(r)?(r.avObs?`<p>${esc(r.avObs)}</p>`:"")+galHtml(r):`<p style="color:var(--mut);margin:0">Nenhuma avaria registrada.</p>`}</div></div>`;
+}
+function rowHtml(r,open,acao){
+  const st=status(r),fim=tsMs(r.concluidoTs),n=nAv(r);
+  return`<article class="row ${st}${open?" open":""}"><button class="row-h" data-abrir="${esc(r.id)}" aria-expanded="${open}">
+    ${plate(r.placa)}
+    <span class="row-m"><b>${modelo(r)}</b><small>${chip(r)} <span class="dt">${dcurto(r.dia)} · ${hora(r.ts)}${fim?" → "+hora(fim):""}</span></small></span>
+    <span class="tags">${coTag(r)}${rtTag(r)}${fim?`<span class="tag">⏱ ${dur(fim-tsMs(r.ts))}</span>`:""}${r.chave?`<span class="tag ch">🔑 ${esc(r.chave)}</span>`:""}${temAv(r)?`<span class="tag av">⚠ Avarias${n?" · "+n+(n===1?" foto":" fotos"):""}</span>`:""}</span>
+    <span class="pill">${ROT[st]}</span><i class="chev"></i></button>${open?detHtml(r):""}${acao||""}</article>`;
+}
+function avCard(r){
+  const st=status(r);
+  return`<article class="avc ${st}"><div class="avc-t">${plate(r.placa)}<b>${modelo(r)}</b><span class="pill">${ROT[st]}</span></div>
+    <p class="who">${chip(r)}<span class="dt">${dcurto(r.dia)} · ${hora(r.ts)}</span></p>
+    ${r.avObs?`<div class="avb"><p style="margin:0">${esc(r.avObs)}</p></div>`:""}${galHtml(r)}</article>`;
+}
+
+// ---------- Pesquisa de placa: 7 casinhas ----------
+function atualizaBusca(){$("#lim").hidden=!nP(busca)}
+
+const escBtns=()=>`<button data-escopo="hoje" class="${escopo==="hoje"?"on":""}">Hoje</button><button data-escopo="mes" class="${escopo==="mes"?"on":""}">Todo o mês</button>`;
+function render(){
+  $("#atu").textContent=erro||(atu?"Atualizado às "+FH.format(atu):"Carregando…");
+  const hojeTxt=new Date(hoje()+"T12:00:00").toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"});
+  const dh=new Date(hoje()+"T12:00:00");
+  $("#dSem").textContent=dh.toLocaleDateString("pt-BR",{weekday:"long"});
+  $("#dDia").textContent=dh.toLocaleDateString("pt-BR",{day:"numeric",month:"long"});
+  const mesNome=new Date(hoje().slice(0,7)+"-15T12:00:00").toLocaleDateString("pt-BR",{month:"long",year:"numeric"});
+  const cont={iniciado:0,preparacao:0,concluido:0};carros.forEach(r=>cont[status(r)]++);
+  const and=cont.iniciado+cont.preparacao,cc=carros.filter(r=>r.concluidoTs);
+  const media=cc.length?dur(cc.reduce((s,r)=>s+tsMs(r.concluidoTs)-tsMs(r.ts),0)/cc.length):"—";
+  $("#stats").innerHTML=[["Em andamento",and,"var(--prep)"],["Concluídos",cont.concluido,"var(--ok)"],[escopo==="mes"?"Carros no mês":"Carros hoje",carros.length,"#35c2cc"],["Tempo médio real",media,"var(--ini)"]]
+    .map(([l,v,c])=>`<div class="stat" style="--c:${c}"><b>${v}</b><span>${l}</span></div>`).join("");
+  $("#abas").innerHTML=`<button data-aba="carros" class="${aba==="carros"?"on":""}">Carros<b>${carros.length}</b></button><button data-aba="meus" class="${aba==="meus"?"on":""}">Consultor${meu?`<b>${carros.filter(r=>doConsultor(r,meu)).length}</b>`:""}</button><button data-aba="avarias" class="${aba==="avarias"?"on":""}">⚠ Avarias<b>${carros.filter(temAv).length}</b></button>`;
+
+  const termo=nP(busca),ok=r=>!termo||nP(r.placa).includes(termo);
+  const base=termo?(carrosMes||[]):carros;       // pesquisando = olha o mês inteiro
+  const aguardando=termo?(carregandoMes||(!carrosMes&&!erro)):(carregando&&!carros.length);
+  const textoCarregando=termo?"Buscando a placa em todo o mês…":"Carregando…";
+  const escopoTxt=termo?"em todo o mês":escopo==="mes"?"neste mês":"hoje";
+
+  if(aba==="meus"){
+    const fonte=termo?(carrosMes||[]):carros;
+    const nomes=CONSULTORES.slice();fonte.forEach(r=>{if(r.consultor&&!nomes.includes(r.consultor))nomes.push(r.consultor)});
+    const chips=nomes.map(n=>`<button data-cons="${esc(n)}" class="${meu===n?"on":""}">${esc(n)}<b>${fonte.filter(r=>r.consultor===n).length}</b></button>`).join("");
+    const livres=fonte.filter(r=>!r.consultor&&ok(r)).sort((a,b)=>tsMs(b.ts)-tsMs(a.ts));
+    const minhas=meu?fonte.filter(r=>r.consultor===meu&&ok(r)):[];
+    const outros=meu?fonte.filter(r=>r.consultor&&r.consultor!==meu&&ok(r)).sort((a,b)=>tsMs(b.ts)-tsMs(a.ts)):[];
+    const prontos=minhas.filter(r=>status(r)==="concluido").sort((a,b)=>(tsMs(b.concluidoTs)||tsMs(b.ts))-(tsMs(a.concluidoTs)||tsMs(a.ts)));
+    const faltam=minhas.filter(r=>status(r)!=="concluido").sort((a,b)=>tsMs(a.ts)-tsMs(b.ts));
+    $("#tit").textContent=meu?"Carros de "+meu:"Escolha seus carros";
+    $("#sub").textContent=meu?(termo?"todo o mês":escopo==="mes"?mesNome:hojeTxt):"Primeiro toque no seu nome";
+    $("#seg").innerHTML=escBtns();$("#seg2").innerHTML="";
+    let h=`<div class="cons-chips">${chips}</div>`;
+    if(!meu)h+=`<div class="msg" style="margin-top:14px">Toque no seu nome. Depois é só marcar <b>“É meu”</b> nos carros que são seus. Aqui você acompanha quais já estão lavados e quais ainda faltam.</div>`;
+    else{
+      h+=`<div class="resumo"><div style="--c:var(--ok)"><b>${prontos.length}</b><span>${prontos.length===1?"pronto":"prontos"}</span></div><div style="--c:var(--prep)"><b>${faltam.length}</b><span>${faltam.length===1?"falta":"faltam"}</span></div></div>`;
+      if(livres.length)h+=`<h3 style="--c:var(--ac)"><i></i>Sem consultor · toque em “É meu” nos seus <small>${livres.length}</small></h3>${livres.map(r=>linhaEscolha(r,"livre")).join("")}`;
+      h+=`<h3 style="--c:var(--ok)"><i></i>Meus carros prontos <small>${prontos.length}</small></h3>`+(prontos.length?prontos.map(r=>rowHtml(r,abertos.has(r.id),acaoSoltar(r))).join(""):`<div class="msg">Nenhum carro seu pronto ainda.</div>`);
+      h+=`<h3 style="--c:var(--prep)"><i></i>Meus carros que ainda faltam <small>${faltam.length}</small></h3>`+(faltam.length?`<div class="boxes">${faltam.map(r=>boxHtml(r,acaoSoltar(r))).join("")}</div>`:`<div class="msg">Nenhum carro seu em preparação.</div>`);
+      if(outros.length)h+=`<h3 style="--c:var(--aber)"><i></i>De outros consultores <small>${outros.length}</small></h3>${outros.map(r=>linhaEscolha(r,"outro")).join("")}`;
+    }
+    $("#conteudo").innerHTML=h;
+    faltam.forEach(r=>{if(r.nBox||r.nChave)fotos(r)});
+    prontos.forEach(r=>{if(abertos.has(r.id)&&(temAv(r)||r.nBox||r.nChave))fotos(r)});
+    tick();return;
+  }
+
+  if(aba==="avarias"){
+    const so=base.filter(temAv).filter(ok);
+    $("#tit").textContent="Carros com avarias";
+    $("#sub").textContent=so.length+(so.length===1?" carro":" carros")+" com registro · "+(termo?"todo o mês":escopo==="mes"?mesNome:hojeTxt);
+    $("#seg").innerHTML=escBtns();$("#seg2").innerHTML="";
+    $("#conteudo").innerHTML=so.length?`<div class="avs">${so.map(avCard).join("")}</div>`:`<div class="msg ${erro?"err":""}">${esc(erro||(aguardando?textoCarregando:termo?"Nenhum carro com avaria registrada com essa placa "+escopoTxt+".":"Nenhuma avaria registrada "+escopoTxt+" ainda."))}</div>`;
+    so.forEach(fotos);tick();return;
+  }
+
+  const lista=base.filter(ok),fl=termo?"":filtro; // pesquisando: ignora o filtro Em andamento/Concluídos
+  const ativos=lista.filter(r=>{const s=status(r);return s==="iniciado"||s==="preparacao"}).sort((a,b)=>tsMs(a.ts)-tsMs(b.ts));
+  const concl=lista.filter(r=>status(r)==="concluido");
+  $("#tit").textContent=termo?"Resultado da busca":escopo==="mes"?"Carros do mês":"Carros de hoje";
+  $("#sub").textContent=termo?lista.length+(lista.length===1?" carro encontrado":" carros encontrados")+" · todo o mês":(escopo==="mes"?mesNome:hojeTxt);
+  $("#seg").innerHTML=escBtns();
+  $("#seg2").innerHTML=termo?"":[["andamento","Em andamento",and],["concluidos","Concluídos",cont.concluido]].map(([k,t,n])=>`<button data-filtro="${k}" class="${filtro===k?"on":""}">${t}<b>${n}</b></button>`).join("");
+  const abrirTodos=!!termo&&lista.length<=6,op=r=>abrirTodos||abertos.has(r.id);
+  let h="";
+  const prontosHoje=concl.filter(r=>r.dia===hoje()).sort((a,b)=>(tsMs(b.concluidoTs)||tsMs(b.ts))-(tsMs(a.concluidoTs)||tsMs(a.ts))),antes=concl.filter(r=>r.dia!==hoje());
+  if(fl!=="andamento"&&prontosHoje.length)h+=`<h3 style="--c:var(--ok)"><i></i>Prontos para retirar <small>${prontosHoje.length}</small></h3>${prontosHoje.map(r=>rowHtml(r,op(r))).join("")}`;
+  if(fl!=="concluidos"&&ativos.length)h+=`<h3 style="--c:var(--prep)"><i></i>No box agora <small>${ativos.length} ${ativos.length===1?"carro":"carros"}</small></h3><div class="boxes">${ativos.map(boxHtml).join("")}</div>`;
+  if(fl!=="andamento"&&antes.length)h+=`<h3 style="--c:var(--ok)"><i></i>Concluídos em dias anteriores <small>${antes.length}</small></h3>${antes.map(r=>rowHtml(r,op(r))).join("")}`;
+  
+  $("#conteudo").innerHTML=h||`<div class="msg ${erro?"err":""}">${esc(erro||(aguardando?textoCarregando:termo?"Nenhum carro de oficina com essa placa neste mês.":"Nenhum carro de oficina "+(escopo==="mes"?"neste mês":"hoje")+" ainda."))}</div>`;
+  lista.forEach(r=>{if(op(r)&&(temAv(r)||r.nBox||r.nChave))fotos(r)});ativos.forEach(r=>{if(r.nBox||r.nChave)fotos(r)});tick();
+}
+function tick(){
+  const tot=MEDIA_MIN*60000;
+  document.querySelectorAll(".box").forEach(el=>{
+    const ini=Number(el.dataset.ini);if(!ini)return;
+    const dec=Date.now()-ini,rest=tot-dec;
+    el.querySelector(".tv").textContent=(rest>=0?"":"+")+hms(Math.abs(rest));
+    el.querySelector(".tl").textContent=rest>=0?"Tempo restante · média de 1h30":"Passou da média de 1h30";
+    el.querySelector(".bar i").style.width=Math.min(100,dec/tot*100)+"%";
+    el.querySelector(".dc").textContent="Decorrido: "+hms(dec);
+    el.classList.toggle("late",rest<0);
+    // Iniciado → Em preparação depois de 2 minutos, sem precisar recarregar
+    const pill=el.querySelector(".pill"),novo=dec<MIN_INICIADO*60000?"iniciado":"preparacao";
+    if(!el.classList.contains(novo)){el.classList.remove("iniciado","preparacao");el.classList.add(novo);pill.textContent=ROT[novo]}
+  });
+}
+
+// ---------- Escolher / soltar carro (o consultor grava direto no banco) ----------
+async function escreverDB(metodo,cam,corpo){
+  let r;try{r=await fetch(DB+"/"+cam+".json",{method:metodo,headers:{"Content-Type":"application/json"},body:JSON.stringify(corpo),cache:"no-store"})}catch(e){throw new Error("Sem conexão com o banco de dados.")}
+  if(r.status===401||r.status===403)throw new Error("O banco recusou a gravação. Confira as regras do Firebase.");
+  if(!r.ok)throw new Error("Erro do banco ("+r.status+").");
+  return r.json();
+}
+function msg(txt,falha){
+  const el=document.createElement("div");el.className="aviso"+(falha?" erro":"");el.textContent=txt;
+  el.onclick=()=>el.remove();$("#avisos").appendChild(el);setTimeout(()=>el.remove(),falha?6000:3500);
+}
+function aplicaLocal(id,nome){[carros,carrosMes||[],todosMes||[],hojeTodos].forEach(l=>{const x=l.find(y=>y.id===id);if(x){if(nome)x.consultor=nome;else delete x.consultor}})}
+let gravando=false;
+async function mudarDono(id,nome){
+  if(gravando)return;
+  const r=carros.find(x=>x.id===id)||(carrosMes||[]).find(x=>x.id===id);if(!r)return;
+  gravando=true;
+  try{
+    if(nome){ // confere se outro consultor não pegou o carro nesse meio tempo
+      const atual=await ler(DB,"lavagens/"+r.dia+"/"+id+"/consultor");
+      if(typeof atual==="string"&&atual&&atual!==nome){aplicaLocal(id,atual);msg("Esse carro já foi escolhido por "+atual,true);gravando=false;render();return}
+    }
+    await escreverDB("PATCH","lavagens/"+r.dia+"/"+id,{consultor:nome||null});
+    aplicaLocal(id,nome);
+    msg(nome?"✔ "+r.placa+" agora é seu, "+nome:"Carro "+r.placa+" liberado");
+  }catch(e){msg(e.message,true)}
+  gravando=false;render();
+}
+function linhaEscolha(r,modo){
+  const st=status(r);
+  return`<article class="claim ${st}">${plate(r.placa)}<span class="row-m"><b>${modelo(r)}</b><small>${chip(r)} <span class="dt">${dcurto(r.dia)} · ${hora(r.ts)}</span></small></span><span class="pill">${ROT[st]}</span>${modo==="outro"?coTag(r):""}${modo==="livre"?`<button class="btn-claim" data-pegar="${esc(r.id)}">É meu</button>`:""}</article>`;
+}
+const acaoSoltar=r=>`<div class="acao-meu"><button class="btn-claim solto" data-soltar="${esc(r.id)}">Não é meu · soltar</button></div>`;
+
+// ---------- Aviso de carro pronto ----------
+let ac=null;
+function bip(){
+  try{
+    ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==="suspended")ac.resume();
+    [660,880].forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.18;o.frequency.value=f;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.25,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.16);o.start(t);o.stop(t+.18)});
+  }catch(e){}
+}
+function notificar(r){
+  const txt="✔ "+r.placa+" · "+[r.carro,r.cor].filter(Boolean).join(" ")+" está pronto"+(r.chave?" · 🔑 "+r.chave:"")+(r.consultor?" · "+r.consultor:"");
+  const el=document.createElement("div");el.className="aviso";el.textContent=txt;
+  el.onclick=()=>el.remove();$("#avisos").appendChild(el);setTimeout(()=>el.remove(),20000);
+  if(avisos){
+    bip();try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}
+    try{if("Notification" in window&&Notification.permission==="granted")new Notification("Carro pronto",{body:txt.replace("✔ ","")})}catch(e){}
+  }
+}
+// Compara com a leitura anterior: carro de hoje que passou para "concluído" = aviso (só do consultor escolhido, se houver)
+function detectar(){
+  const h=hoje();
+  carros.forEach(r=>{
+    if(r.dia!==h)return;
+    const st=status(r),ant=vistos[r.id];vistos[r.id]=st;
+    if(primeiraCarga||st!=="concluido")return;
+    const novo=ant?ant!=="concluido":(Date.now()-tsMs(r.concluidoTs)<90000);
+    if(novo&&(!meu||doConsultor(r,meu)))notificar(r);
+  });
+  primeiraCarga=false;
+}
+function pintaSino(){const b=$("#sino");b.classList.toggle("on",avisos);b.setAttribute("aria-pressed",avisos?"true":"false");b.title=avisos?"Avisos ligados (som + notificação)":"Ligar avisos de carro pronto"}
+$("#sino").onclick=()=>{
+  avisos=!avisos;LS.set("pv:avisos",avisos?"1":"0");pintaSino();
+  if(avisos){bip();try{if("Notification" in window&&Notification.permission==="default")Notification.requestPermission()}catch(e){}}
+};
+pintaSino();
+
+// ---------- Eventos ----------
+$("#busca").addEventListener("input",e=>{
+  busca=e.target.value.replace(/[^a-zA-Z0-9]/g,"").toUpperCase().slice(0,7);e.target.value=busca;
+  atualizaBusca();
+  if(nP(busca)&&!carrosMes)carregarMes();
+  render();
+});
+$("#lim").onclick=()=>{$("#busca").value="";busca="";atualizaBusca();render();$("#busca").focus()};
+function abrirLuz(i){const f=galeria[i];if(!f)return;gi=i;$("#li").src=f.src;$("#lc").textContent=f.rot+(f.obs?" · "+f.obs:"")+" ("+(i+1)+"/"+galeria.length+")";$("#luz").hidden=false;$("#lp").hidden=$("#ln").hidden=galeria.length<2}
+const passa=d=>abrirLuz((gi+d+galeria.length)%galeria.length);
+document.addEventListener("click",e=>{
+  const es=e.target.closest("[data-escopo]");
+  if(es){
+    if(es.dataset.escopo===escopo)return;
+    escopo=es.dataset.escopo;carros=[];carregando=true;render();carregar();return;
+  }
+  const pg=e.target.closest("[data-pegar]");if(pg){if(!meu){msg("Toque no seu nome primeiro",true);return}mudarDono(pg.dataset.pegar,meu);return}
+  const sl=e.target.closest("[data-soltar]");if(sl){mudarDono(sl.dataset.soltar,"");return}
+  const cs=e.target.closest("[data-cons]");if(cs){meu=cs.dataset.cons;LS.set("pv:consultor",meu);render();return}
+  const a=e.target.closest("[data-aba]");if(a){aba=a.dataset.aba;render();return}
+  const f=e.target.closest("[data-filtro]");if(f){filtro=filtro===f.dataset.filtro?"":f.dataset.filtro;render();return}
+  const o=e.target.closest("[data-abrir]");if(o){const id=o.dataset.abrir;abertos.has(id)?abertos.delete(id):abertos.add(id);render();return}
+  const ft=e.target.closest("[data-foto]");
+  if(ft){const[id,cat,i]=ft.dataset.foto.split(":"),c=cache[id];if(c){galeria=c[cat]||[];abrirLuz(Number(i))}}
+});
+$("#lx").onclick=()=>{$("#luz").hidden=true};$("#lp").onclick=()=>passa(-1);$("#ln").onclick=()=>passa(1);
+$("#luz").addEventListener("click",e=>{if(e.target.id==="luz")$("#luz").hidden=true});
+document.addEventListener("keydown",e=>{if($("#luz").hidden)return;if(e.key==="Escape")$("#luz").hidden=true;if(e.key==="ArrowLeft")passa(-1);if(e.key==="ArrowRight")passa(1)});
+$("#ref").onclick=()=>{Object.keys(cache).forEach(k=>delete cache[k]);avOk=false;carrosMes=escopo==="mes"?null:null;carregar()};
+atualizaBusca();
+carregar();
+setInterval(tick,1000);
+setInterval(render,10000);
+setInterval(()=>{if(!document.hidden||avisos)carregar()},20000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)carregar()});
+</script>
+</body>
+</html>
