@@ -419,5 +419,63 @@ setInterval(render,10000);
 setInterval(()=>{if(!document.hidden)carregar()},30000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)carregar()});
 </script>
+<!-- QUADRO DE CHAVES: cole este bloco inteiro logo antes de </body> no painel Pós-vendas -->
+<style>
+.qc-btn{display:block;margin-top:8px;padding:8px 14px;border:0;border-radius:10px;background:#31477c;color:#fff;font-weight:700;cursor:pointer}
+.qc-btn.tem{background:#ff7a00;color:#111}
+#qc{position:fixed;inset:0;z-index:90;background:#0e1c24;padding:12px;overflow:auto;box-sizing:border-box}
+#qc[hidden]{display:none}
+.qc-cx{max-width:1000px;margin:auto}
+.qc-topo{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;color:#fff;margin-bottom:10px}
+.qc-rol{width:100%}
+.qc-q{width:720px;box-sizing:border-box;margin:0 auto;background:#31477c;color:#fff;padding:12px 14px 18px;text-align:center}
+.qc-q h2{margin:0;font-size:26px}.qc-q h4{margin:14px 0 8px;font-size:18px;border-top:2px solid #fff;padding-top:10px}
+.qc-g{display:grid;background:#fff;padding:3px;border-radius:6px;align-content:start}
+.qc-v{height:82px;box-sizing:border-box;border:1px solid #31477c;background:#fff;color:#31477c;font:700 13px Arial,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:6px 0;min-width:0}
+.qc-v b{font-size:22px}.qc-v span{font-size:24px;line-height:1}
+.qc-v.on{background:#ff7a00;color:#111;box-shadow:inset 0 0 0 4px #a84300}
+</style>
+<div id="qc" hidden><div class="qc-cx">
+  <div class="qc-topo"><div><b id="qcT"></b><div id="qcM" role="status"></div></div><button class="qc-btn" id="qcX">Fechar</button></div>
+  <div class="qc-rol"><div class="qc-q" id="qcQ"></div></div>
+</div></div>
+<script>
+(()=>{
+const faixa=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
+const box=n=>["B"+n,"BOX "+n,""], vaga=n=>["V"+n,"VAGA",n];
+const nome=v=>v?(v[0]==="B"?"Box ":v[0]==="V"?"Vaga ":"Vaga adicional ")+esc(v.slice(1)):"";
+const grade=(lista,cols,estilo="")=>`<div class="qc-g" style="grid-template-columns:repeat(${cols},1fr);${estilo}">${lista.map(v=>v?`<div class="qc-v" data-v="${v[0]}">${v[1]}<span></span><b>${v[2]}</b></div>`:"<i></i>").join("")}</div>`;
+$("#qcQ").innerHTML="<h2>QUADRO DE CHAVES - BYD</h2><h4>OFICINA</h4>"+grade(faixa(1,4).map(box),4,"margin:0 6%")
+ +`<div style="display:flex;justify-content:space-between;margin:12px 6% 0">${grade([5,6].map(box),2,"width:40%")}${grade([7,8].map(box),2,"width:30%")}</div>`
+ +`<h4>ESTACIONAMENTO PÓS VENDAS</h4><div style="display:grid;grid-template-columns:4fr 3fr 2fr;gap:14px">${grade([1,2,3,4,0,0,10,11].map(n=>n&&vaga(n)),4)}${grade([5,6,7,12,13,14].map(vaga),3)}${grade([8,9,15,16].map(vaga),2)}</div>`
+ +"<h4>VAGAS ADICIONAIS</h4>"+grade(faixa(1,8).map(n=>["A"+n,"",n]),8);
+
+const ajusta=()=>{const q=document.getElementById("qcQ");q.style.zoom=Math.min(1,q.parentElement.clientWidth/720)||1};
+addEventListener("resize",ajusta);
+const achar=id=>[...carros,...(carrosMes||[])].find(r=>r.id===id);
+function marca(v){
+  document.querySelectorAll(".qc-v").forEach(b=>{const on=b.dataset.v===v;b.classList.toggle("on",on);b.querySelector("span").textContent=on?"🔑":""});
+}
+// Somente consulta: o local da chave é alterado apenas no Controle da Lavagem.
+const local=r=>r.chave==="Quadro de garantia"?r.vagaChave:null;
+const botao=r=>local(r)?`<button class="qc-btn tem" data-quadro="${esc(r.id)}">🔑 ${nome(local(r))} · ver no quadro</button>`:"";
+
+// acrescenta o botão nos detalhes (Onde está a chave) e nos carros que estão no box
+const det0=detHtml,box0=boxHtml;
+detHtml=r=>det0(r).replace(/<small>Onde está a chave<\/small><b>.*?<\/b>/,m=>m+botao(r));
+boxHtml=r=>box0(r).replace('<div class="cron">',()=>botao(r)+'<div class="cron">');
+
+document.addEventListener("click",e=>{
+  const a=e.target.closest("[data-quadro]");
+  if(!a)return;
+  const r=achar(a.dataset.quadro);if(!r)return;
+  $("#qcT").textContent=r.placa;
+  $("#qcM").textContent="Chave em: "+nome(local(r));
+  marca(local(r));$("#qc").hidden=false;ajusta();
+});
+$("#qcX").onclick=()=>{$("#qc").hidden=true};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("#qc").hidden=true});
+})();
+</script>
 </body>
 </html>
