@@ -477,5 +477,58 @@ $("#qcX").onclick=()=>{$("#qc").hidden=true};
 document.addEventListener("keydown",e=>{if(e.key==="Escape")$("#qc").hidden=true});
 })();
 </script>
+<!-- COPIAR, CHAVE EM DESTAQUE E BUSCA EM 7 CASAS: cole este bloco inteiro logo antes de </body>, DEPOIS do bloco do quadro de chaves -->
+<style>
+.casas{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;max-width:360px;margin:0 auto}
+.casas span{height:48px;border-radius:10px;border:2px solid #284352;background:#142a36;color:#fff;display:grid;place-items:center;font:700 24px var(--f2)}
+.busca .casas input{position:absolute;inset:0;width:100%;height:100%;opacity:0;border:0;padding:0;font-size:16px}
+.casas:focus-within span.at{border-color:#35c2cc;box-shadow:0 0 0 2px rgba(53,194,204,.35)}
+.busca #lim{position:static;transform:none;display:block;width:auto;height:auto;margin:8px auto 0;background:transparent;color:#8fa6b0;font-size:13px;text-decoration:underline}
+.busca #lim[hidden]{display:none}
+.kc{background:#ffd23f;color:#1a1400;border-radius:12px;padding:10px 14px;margin-top:12px}
+.grade .kc{margin:0;grid-column:1/-1}
+.kc small,.grade .kc small{display:block;color:#5c4a00;font-size:13px;font-weight:600}
+.kc b,.grade .kc b{display:block;font-size:22px;line-height:1.2;word-break:break-word}
+.tag.ch{background:#ffd23f;color:#1a1400;font-size:15px;padding:4px 12px}
+.cp{border:1px solid var(--line);background:transparent;color:var(--mut);border-radius:8px;padding:4px 10px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap}
+.row-top{display:flex;align-items:center}.row-top .row-h{flex:1;min-width:0}.row-top .cp{margin-right:10px}
+.who .cp{margin-left:auto}.who .cp:last-child{color:var(--mut);font-size:12px}
+</style>
+<script>
+(()=>{
+// ---- Busca em 7 casinhas
+const inp=$("#busca"),casas=document.createElement("div");
+casas.className="casas";casas.innerHTML="<span></span>".repeat(7);
+inp.before(casas);casas.appendChild(inp);
+casas.insertAdjacentHTML("beforebegin",'<label for="busca" style="display:block;text-align:center;font-size:13px;color:#8fa6b0;margin-bottom:6px">Buscar placa</label>');
+inp.removeAttribute("placeholder");inp.setAttribute("aria-label","Buscar placa");inp.maxLength=10; // aceita colar com traço; continua ficando só 7
+const pinta=()=>{$("#lim").hidden=!busca;casas.querySelectorAll("span").forEach((c,i)=>{c.textContent=busca[i]||"";c.classList.toggle("at",i===Math.min(busca.length,6))})};
+atualizaBusca=pinta;pinta();
+["focus","click"].forEach(ev=>inp.addEventListener(ev,()=>inp.setSelectionRange(inp.value.length,inp.value.length)));
+
+// ---- Botão copiar
+const btn=r=>`<button class="cp" data-copiar="${esc(r.id)}">Copiar</button>`;
+const box0=boxHtml,det0=detHtml,row0=rowHtml,av0=avCard;
+boxHtml=r=>box0(r)
+  .replace(/<p style="margin-top:8px"><span class="tag ch">.*?<\/span><\/p>/,()=>`<div class="kc"><small>Onde está a chave</small><b>🔑 ${esc(r.chave)}</b></div>`)
+  .replace(/(<span>início às [^<]*<\/span>)/,m=>m+btn(r));
+detHtml=r=>r.chave?det0(r).replace('<div><small>Onde está a chave','<div class="kc"><small>Onde está a chave'):det0(r);
+rowHtml=(r,o)=>row0(r,o)
+  .replace('<button class="row-h"','<div class="row-top"><button class="row-h"')
+  .replace('<i class="chev"></i></button>',m=>m+btn(r)+"</div>");
+avCard=r=>av0(r).replace(/(<span class="dt">[^<]*<\/span>)/,m=>m+btn(r));
+
+document.addEventListener("click",async e=>{
+  const b=e.target.closest("[data-copiar]");if(!b)return;
+  const r=[...carros,...(carrosMes||[])].find(x=>x.id===b.dataset.copiar);if(!r)return;
+  const t=[r.carro,r.placa].filter(Boolean).join(" ")+" - "+ROT[status(r)].toLowerCase();
+  let ok=true;
+  try{await navigator.clipboard.writeText(t)}
+  catch(x){const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();ok=document.execCommand("copy");a.remove()}
+  b.textContent=ok?"Copiado ✓":"Não copiou";
+  setTimeout(()=>{b.textContent="Copiar"},1500);
+});
+})();
+</script>
 </body>
 </html>
