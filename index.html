@@ -530,5 +530,153 @@ document.addEventListener("click",async e=>{
 });
 })();
 </script>
+
+<!-- ============================================================
+     REGISTRO DE ACESSO E TEMPO DE PERMANÊNCIA (Pós-vendas)
+     Envia para o mesmo nó acessosAdmin do painel, com origem "posvendas".
+     Nada aparece na tela.
+     ============================================================ -->
+<script>
+(() => {
+  const DB_ACESSOS = "https://controle-de-lavagens-78b2e-default-rtdb.firebaseio.com";
+  const ORIGEM = "posvendas";
+
+  function deviceId() {
+    try {
+      let id = localStorage.getItem("deviceIdAdmin");
+      if (!id) {
+        id = "dev-" + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+        localStorage.setItem("deviceIdAdmin", id);
+      }
+      return id;
+    } catch (e) {
+      return "dev-sem-storage";
+    }
+  }
+
+  let horaInicio = Date.now();
+  let tempoVisivelMs = 0;
+  let ultimoVisivel = Date.now();
+  let jaEnviouAbertura = false;
+
+  function acumularTempoVisivel() {
+    const agora = Date.now();
+    if (document.visibilityState === "visible") {
+      tempoVisivelMs += agora - ultimoVisivel;
+    }
+    ultimoVisivel = agora;
+  }
+
+  function registrarAberturaAcessos() {
+    if (jaEnviouAbertura) return;
+    jaEnviouAbertura = true;
+    try {
+      const agora = Date.now();
+      const id = deviceId();
+      const chaveVisitas = "visitasAdmin_" + id;
+      const chavePrimeira = "primeiraVisitaAdmin_" + id;
+      const chaveUltima = "ultimaVisitaAdmin_" + id;
+      let visitas = 1;
+      let primeira = new Date(agora).toISOString();
+      let ultima = "";
+      try {
+        visitas = Number(localStorage.getItem(chaveVisitas) || 0) + 1;
+        primeira = localStorage.getItem(chavePrimeira) || primeira;
+        ultima = localStorage.getItem(chaveUltima) || "";
+        localStorage.setItem(chaveVisitas, String(visitas));
+        localStorage.setItem(chavePrimeira, primeira);
+        localStorage.setItem(chaveUltima, new Date(agora).toISOString());
+      } catch (e) {
+        // modo privado / storage cheio
+      }
+
+      const payload = {
+        tipo: "abertura",
+        origem: ORIGEM,
+        ts: agora,
+        quando: new Date(agora).toISOString(),
+        deviceId: id,
+        jaAcessouAntes: visitas > 1,
+        visitas: visitas,
+        primeiraVisita: primeira,
+        ultimaVisitaAnterior: ultima,
+        ua: navigator.userAgent,
+        plataforma: navigator.platform || "",
+        idioma: navigator.language || "",
+        idiomas: (navigator.languages || []).join(","),
+        fuso: Intl.DateTimeFormat().resolvedOptions().timeZone || "",
+        tela: (screen.width || 0) + "x" + (screen.height || 0),
+        janela: innerWidth + "x" + innerHeight,
+        pixelRatio: window.devicePixelRatio || 1,
+        toque: "ontouchstart" in window,
+        online: navigator.onLine,
+        cookies: navigator.cookieEnabled,
+        memoria: navigator.deviceMemory || null,
+        nucleos: navigator.hardwareConcurrency || null,
+        referrer: document.referrer || "",
+        url: location.href
+      };
+
+      fetch(DB_ACESSOS + "/acessosAdmin.json", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      }).catch(() => {});
+    } catch (e) {
+      // nunca mostra nada na tela
+    }
+  }
+
+  function enviarTempoAcessos(motivo) {
+    try {
+      acumularTempoVisivel();
+      const agora = Date.now();
+      const duracaoMs = agora - horaInicio;
+      if (duracaoMs < 1000) return;
+      const payload = {
+        tipo: "tempo",
+        origem: ORIGEM,
+        ts: agora,
+        quando: new Date(agora).toISOString(),
+        deviceId: deviceId(),
+        horaInicio: horaInicio,
+        duracaoMs: duracaoMs,
+        tempoVisivelMs: tempoVisivelMs,
+        motivo: motivo || "periodico",
+        ua: navigator.userAgent
+      };
+      const url = DB_ACESSOS + "/acessosAdmin.json";
+      const corpo = JSON.stringify(payload);
+      if (navigator.sendBeacon) {
+        const blob = new Blob([corpo], { type: "application/json" });
+        navigator.sendBeacon(url, blob);
+      } else {
+        fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: corpo, keepalive: true }).catch(() => {});
+      }
+    } catch (e) {
+      // nunca mostra nada
+    }
+  }
+
+  registrarAberturaAcessos();
+
+  setInterval(() => {
+    if (document.visibilityState === "visible") {
+      acumularTempoVisivel();
+      enviarTempoAcessos("periodico");
+    }
+  }, 60000);
+
+  document.addEventListener("visibilitychange", () => {
+    acumularTempoVisivel();
+    if (document.visibilityState === "hidden") {
+      enviarTempoAcessos("ocultou");
+    }
+  });
+
+  window.addEventListener("pagehide", () => enviarTempoAcessos("pagehide"));
+  window.addEventListener("beforeunload", () => enviarTempoAcessos("beforeunload"));
+})();
+</script>
 </body>
 </html>
